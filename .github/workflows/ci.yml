@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  shellcheck:
+    name: shellcheck
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: shellcheck
+        run: |
+          shellcheck --version
+          shellcheck send_news_over_email.sh tests/test.sh
+
+  test:
+    name: Tests (${{ matrix.image }})
+    runs-on: ubuntu-24.04
+    needs: shellcheck
+    strategy:
+      fail-fast: false
+      matrix:
+        image:
+          - ubuntu:22.04   # bash 5.1, the oldest supported
+          - debian:trixie  # bash 5.2, as on Raspberry Pi OS
+          - ubuntu:26.04   # bash 5.3
+    container: ${{ matrix.image }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Versions
+        run: |
+          bash --version | head -n 1
+          getopt --version
+          # GNU find's --version takes no path.
+          # shellcheck disable=SC2185
+          find --version | head -n 1
+
+      # A stand-in mutt records what would be sent: no email leaves the runner.
+      - name: Tests
+        run: bash tests/test.sh
