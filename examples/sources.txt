@@ -1,0 +1,7 @@
+# News sources, one per line. A file is sent for a source when its name contains the
+# source's name, so these match files such as "Le Monde-2024-01-05-1500.epub".
+# Blank lines and lines that start with # are ignored.
+The Economist
+Le Monde
+Zeit Online
+El Pais

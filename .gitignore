@@ -1,0 +1,5 @@
+# Settings of one installation: sources files and email bodies per reader.
+local/
+# Output of cron jobs.
+logs/
+.DS_Store
