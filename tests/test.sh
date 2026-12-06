@@ -231,7 +231,7 @@ news Beta-1.epub
 truncate -s 2000001 "$WORK/news/Beta-1.epub"
 run --max-size-mb 2
 expect "a file over --max-size-mb is skipped, exit 1" 1 \
-  'Beta: SKIPPED Beta-1.epub \(2 MB, over --max-size-mb 2\)' 'done: 1 sent, 1 too large \(Beta\)\.'
+  'Beta: SKIPPED Beta-1.epub \(2.0 MB, over --max-size-mb 2\)' 'done: 1 sent, 1 too large \(Beta\)\.'
 sent "  and the others are sent" "$today Alpha|Alpha-1.epub|reader@example.com|Enjoy."
 
 : >"$MUTT_CALLS"
@@ -242,7 +242,18 @@ expect "a file of exactly --max-size-mb is sent" 0 'done: 2 sent\.'
 : >"$MUTT_CALLS"
 truncate -s 30000000 "$WORK/news/Beta-1.epub"
 run
-expect "without --max-size-mb there is no limit" 0 'Beta: sending Beta-1.epub \(30 MB\)' 'done: 2 sent\.'
+expect "without --max-size-mb there is no limit" 0 'Beta: sending Beta-1.epub \(30.0 MB\)' 'done: 2 sent\.'
+
+setup Alpha
+news Alpha-1.epub
+for size_and_shown in 400000:0.4 1949999:1.9 1950000:2.0 26049999:26.0; do
+  bytes=${size_and_shown%%:*}
+  shown=${size_and_shown##*:}
+  truncate -s "$bytes" "$WORK/news/Alpha-1.epub"
+  run
+  expect "a file of $bytes bytes is shown as $shown MB" 0 \
+    "Alpha: sending Alpha-1.epub \(${shown/./\\.} MB\)"
+done
 
 echo
 echo "$passed passed, $failed failed"

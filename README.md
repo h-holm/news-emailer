@@ -107,9 +107,9 @@ A run prints one line per source and a summary, along with Mutt's own messages:
 ```text
 -------------------------------------------------------------
 2024-01-06 07:30:01 send_news_over_email.sh: 3 source(s), files from the last 3 day(s) in /home/reader/news
-The Economist: sending The Economist-2024-01-05-1500.epub (12 MB)
+The Economist: sending The Economist-2024-01-05-1500.epub (12.4 MB)
 Le Monde: no file from the last 3 day(s)
-Zeit Online: sending Zeit Online-2024-01-05-1500.epub (2 MB)
+Zeit Online: sending Zeit Online-2024-01-05-1500.epub (0.6 MB)
 2024-01-06 07:30:14 send_news_over_email.sh: done: 2 sent, 1 without a file (Le Monde).
 ```
 

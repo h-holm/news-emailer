@@ -166,7 +166,8 @@ for source in "${sources[@]}"; do
   fi
 
   size=$(stat -c %s -- "$file")
-  size_mb="$(( (size + 500000) / 1000000 )) MB"
+  tenths=$(( (size + 50000) / 100000 ))
+  size_mb="$(( tenths / 10 )).$(( tenths % 10 )) MB"
   if (( matches > 1 )); then
     echo "$source: $matches files match, sending the newest"
   fi
